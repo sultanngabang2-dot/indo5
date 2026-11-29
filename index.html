@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAS Ganjil Bahasa Indonesia Kelas 5 — SDIT Al-Fikri Ngabang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-decoration" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- HEADER UTAMA -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="32" height="32" fill="none">
+            <rect width="40" height="40" rx="12" fill="currentColor" fill-opacity="0.15" />
+            <path d="M11 12.5C11 11.12 12.12 10 13.5 10H28C28.55 10 29 10.45 29 11V27C29 27.55 28.55 28 28 28H13.5C12.12 28 11 26.88 11 25.5V12.5Z" stroke="currentColor" stroke-width="2.4" />
+            <path d="M11 25.5C11 24.12 12.12 23 13.5 23H29" stroke="currentColor" stroke-width="2.4" />
+            <path d="M16 15.5H24M16 19H22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <p class="school-name">SDIT Al-Fikri Ngabang</p>
+          <h1 class="exam-title">Sumatif Akhir Semester Ganjil 2026</h1>
+        </div>
+      </div>
+
+      <div class="header-meta" id="headerMeta" hidden>
+        <div class="student-pill" id="studentPill">Siswa</div>
+        <div class="progress-pill" id="progressPill">0 / 40 Terjawab</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- 1. HALAMAN SELAMAT DATANG / IDENTITAS -->
+    <section id="welcomeScreen" class="card welcome-card">
+      <div class="welcome-banner">
+        <span class="tag-pill">Kelas 5 • Kurikulum Merdeka</span>
+        <h2>Asesmen Bahasa Indonesia</h2>
+        <p class="subtitle">
+          Materi: <strong>Teks Prosedur</strong> (Ciri-ciri, Imbuhan <em>me-</em>, Kata Kerja Perintah, Kata Hubung, Tanda Baca) &amp; <strong>Pantun</strong> (Ciri-ciri dan Jenis Pantun).
+        </p>
+      </div>
+
+      <div class="exam-overview">
+        <div class="overview-item">
+          <span class="overview-num">25</span>
+          <span class="overview-label">Pilihan Ganda</span>
+        </div>
+        <div class="overview-item">
+          <span class="overview-num">10</span>
+          <span class="overview-label">Isian Singkat</span>
+        </div>
+        <div class="overview-item">
+          <span class="overview-num">5</span>
+          <span class="overview-label">Esai / Uraian</span>
+        </div>
+      </div>
+
+      <form id="startForm" class="identity-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="studentName">Nama Lengkap Siswa <span class="req">*</span></label>
+            <input
+              type="text"
+              id="studentName"
+              name="studentName"
+              placeholder="Contoh: Ahmad Fauzan"
+              required
+              autocomplete="name"
+            />
+          </div>
+          <div class="form-group">
+            <label for="studentClass">Kelas / No. Absen</label>
+            <input
+              type="text"
+              id="studentClass"
+              name="studentClass"
+              placeholder="Contoh: 5A / 07"
+            />
+          </div>
+        </div>
+
+        <div class="instructions-box">
+          <h3>Petunjuk Pengerjaan:</h3>
+          <ul>
+            <li>Bacalah basmalah sebelum mulai mengerjakan soal.</li>
+            <li>Kerjakan soal dengan teliti. Kamu bisa berpindah ke nomor mana saja melalui panel nomor.</li>
+            <li>Jawabanmu tersimpan otomatis di perangkat ini selama mengerjakan.</li>
+            <li>Setelah semua soal selesai, tekan tombol <strong>Kumpulkan Jawaban</strong> untuk melihat hasilmu.</li>
+          </ul>
+        </div>
+
+        <div class="start-actions">
+          <button type="submit" class="btn btn-primary btn-lg">
+            Mulai Mengerjakan
+            <span aria-hidden="true">→</span>
+          </button>
+          <button type="button" id="resumeBtn" class="btn btn-secondary btn-lg" hidden>
+            Lanjutkan Pekerjaan Sebelumnya
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 2. HALAMAN PENGERJAAN SOAL -->
+    <section id="quizScreen" class="quiz-layout" hidden>
+      <!-- Panel Kiri / Atas: Navigasi Nomor -->
+      <aside class="card navigator-card" aria-label="Navigasi Nomor Soal">
+        <div class="nav-header">
+          <h3>Daftar Soal</h3>
+          <span class="nav-count" id="navCount">0/40</span>
+        </div>
+
+        <div class="progress-bar-wrap" aria-hidden="true">
+          <div class="progress-bar-fill" id="progressBarFill"></div>
+        </div>
+
+        <div class="nav-section">
+          <p class="nav-section-title">A. Pilihan Ganda (1–25)</p>
+          <div class="nav-grid" id="navGridPg"></div>
+        </div>
+
+        <div class="nav-section">
+          <p class="nav-section-title">B. Isian Singkat (26–35)</p>
+          <div class="nav-grid" id="navGridIsian"></div>
+        </div>
+
+        <div class="nav-section">
+          <p class="nav-section-title">C. Esai (36–40)</p>
+          <div class="nav-grid" id="navGridEsai"></div>
+        </div>
+
+        <div class="nav-legend">
+          <span><i class="dot dot-current"></i> Dibuka</span>
+          <span><i class="dot dot-answered"></i> Terjawab</span>
+          <span><i class="dot dot-empty"></i> Belum</span>
+        </div>
+
+        <button type="button" id="finishEarlyBtn" class="btn btn-accent btn-full">
+          Kumpulkan Jawaban
+        </button>
+      </aside>
+
+      <!-- Area Soal Aktif -->
+      <div class="question-stage">
+        <!-- Tab Bagian Cepat -->
+        <div class="section-tabs" role="tablist" aria-label="Bagian Soal">
+          <button type="button" class="tab-btn active" data-jump="0">A. Pilihan Ganda</button>
+          <button type="button" class="tab-btn" data-jump="25">B. Isian Singkat</button>
+          <button type="button" class="tab-btn" data-jump="35">C. Esai</button>
+        </div>
+
+        <article class="card question-card" id="questionCard">
+          <div class="question-meta">
+            <span class="badge-type" id="questionTypeBadge">Pilihan Ganda</span>
+            <span class="badge-topic" id="questionTopicBadge">Teks Prosedur</span>
+          </div>
+
+          <div class="question-number-row">
+            <h2 class="question-number" id="questionNumberTitle">Soal Nomor 1</h2>
+          </div>
+
+          <!-- Teks Bacaan / Stimulus (jika ada) -->
+          <div class="stimulus-box" id="stimulusBox" hidden></div>
+
+          <!-- Teks Pertanyaan -->
+          <div class="question-text" id="questionText"></div>
+
+          <!-- Area Input Jawaban -->
+          <div class="answer-area" id="answerArea"></div>
+
+          <!-- Tombol Navigasi Soal -->
+          <div class="question-footer">
+            <button type="button" id="prevBtn" class="btn btn-secondary">
+              ← Sebelumnya
+            </button>
+            <div class="footer-right">
+              <button type="button" id="nextBtn" class="btn btn-primary">
+                Selanjutnya →
+              </button>
+              <button type="button" id="submitBtn" class="btn btn-accent" hidden>
+                Kumpulkan Jawaban ✓
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. HALAMAN HASIL & PEMBAHASAN -->
+    <section id="resultScreen" class="result-layout" hidden>
+      <div class="card result-summary-card">
+        <div class="result-header">
+          <div class="trophy-badge" aria-hidden="true">🏆</div>
+          <div>
+            <p class="result-school">SDIT Al-Fikri Ngabang • Bahasa Indonesia Kelas 5</p>
+            <h2 id="resultGreeting">Alhamdulillah, Selesai!</h2>
+            <p class="result-student-info" id="resultStudentInfo"></p>
+          </div>
+        </div>
+
+        <div class="score-cards">
+          <div class="score-box score-main">
+            <span class="score-label">Nilai Otomatis (PG + Isian)</span>
+            <strong class="score-value" id="autoScoreValue">0</strong>
+            <span class="score-note">Skala 0–100 (Esai dinilai guru)</span>
+          </div>
+          <div class="score-box">
+            <span class="score-label">Pilihan Ganda Benar</span>
+            <strong class="score-value" id="pgCorrectValue">0 / 25</strong>
+            <span class="score-note">Bobot 1 poin per soal</span>
+          </div>
+          <div class="score-box">
+            <span class="score-label">Isian Singkat Benar</span>
+            <strong class="score-value" id="isianCorrectValue">0 / 10</strong>
+            <span class="score-note">Bobot 2 poin per soal</span>
+          </div>
+        </div>
+
+        <div class="result-actions no-print">
+          <button type="button" id="printBtn" class="btn btn-primary">
+            🖨️ Cetak / Simpan PDF
+          </button>
+          <button type="button" id="toggleReviewBtn" class="btn btn-secondary">
+            📋 Sembunyikan Pembahasan
+          </button>
+          <button type="button" id="restartBtn" class="btn btn-outline">
+            🔄 Kerjakan Ulang
+          </button>
+        </div>
+      </div>
+
+      <!-- Rincian Jawaban & Pembahasan -->
+      <div id="reviewContainer" class="review-container">
+        <h3 class="review-heading">Rekap Jawaban &amp; Pembahasan</h3>
+        <div id="reviewList" class="review-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container">
+      <p>Sumatif Akhir Semester Ganjil 2026 • Bahasa Indonesia Kelas 5 • SDIT Al-Fikri Ngabang</p>
+    </div>
+  </footer>
+
+  <!-- Modal Konfirmasi Kumpulkan -->
+  <div id="confirmModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <h3 id="modalTitle">Kumpulkan Jawaban?</h3>
+      <p id="modalMessage">Pastikan semua soal sudah diperiksa sebelum dikumpulkan.</p>
+      <div class="modal-actions">
+        <button type="button" id="cancelModalBtn" class="btn btn-secondary">Periksa Lagi</button>
+        <button type="button" id="confirmModalBtn" class="btn btn-accent">Ya, Kumpulkan</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
